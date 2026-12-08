@@ -24,7 +24,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             bc bison build-essential ca-certificates cpio curl \
             fakeroot flex git kmod libelf-dev libssl-dev libtinfo5 \
-            lz4 python2 python3 sudo unzip wget xz-utils
+            lz4 python2 python3 sudo unzip wget xz-utils img2simg jq zstd
 
       - name: Configure Python
         run: |
@@ -92,7 +92,14 @@ jobs:
       - name: Build Rosemary
         run: |
           ./build/build.sh
-
+          
+      - name: Generate Ubuntu Touch 20.04 images
+        run: |
+          ./build/prepare-fake-ota.sh out/device_rosemary.tar.xz ota
+          ./build/system-image-from-ota.sh ota/ubuntu_command out
+          mv out/rootfs.img out/ubuntu.img
+          zstd -T0 -3 out/ubuntu.img
+          rm out/ubuntu.img
 
       - name: Upload build output
         if: always()
