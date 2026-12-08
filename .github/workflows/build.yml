@@ -1,1 +1,49 @@
 
+name: Build Ubuntu Touch - Rosemary
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "deviceinfo"
+      - "build.sh"
+      - ".github/workflows/build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ca-certificates cpio curl \
+            fakeroot flex git kmod libelf-dev libssl-dev libtinfo5 \
+            lz4 python2 python3 sudo unzip wget xz-utils
+
+      - name: Configure Python
+        run: |
+          sudo ln -s python2 /usr/bin/python
+
+      - name: Get UBports build tools
+        run: |
+          git clone -b main \
+            https://gitlab.com/ubports/porting/community-ports/halium-generic-adaptation-build-tools.git \
+            build
+
+      - name: Build Rosemary
+        run: |
+          ./build/build.sh
+
+      - name: Upload build output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosemary-build-output
+          path: out/
+          if-no-files-found: warn
