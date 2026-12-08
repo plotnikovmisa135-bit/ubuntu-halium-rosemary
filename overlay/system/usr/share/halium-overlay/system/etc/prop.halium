@@ -1,0 +1,8 @@
+ro.product.vendor.brand=Redmi
+ro.product.vendor.device=rosemary
+ro.product.manufacturer=Xiaomi
+ro.product.vendor.manufacturer=Xiaomi
+ro.product.model=Note 10S
+ro.product.vendor.model=Note 10S
+# Enable rear wide angle lens
+ro.odm.camera=1

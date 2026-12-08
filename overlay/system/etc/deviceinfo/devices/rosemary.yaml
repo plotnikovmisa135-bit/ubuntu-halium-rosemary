@@ -1,0 +1,14 @@
+rosemary:
+  Vendor: Xiaomi
+  PrettyName: Xiaomi Redmi Note 10S
+  DeviceType: phone
+  # GridUnit: 14
+  SupportedOrientations:
+    - Portrait
+    - Landscape
+    - InvertedLandscape
+  BacklightSysfsPath: 
+    - /sys/class/leds/lcd-backlight
+  VibrateDurationExtraMs: 40
+  FlashlightSysfsPath: "/sys/devices/platform/flashlights_mt6360/torch_brightness"
+  FlashlightSwitchPath: "/sys/devices/platform/flashlights_mt6360/torch_brightness"
