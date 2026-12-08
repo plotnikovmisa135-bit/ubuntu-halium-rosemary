@@ -106,5 +106,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rosemary-build-output
-          path: out/
+          path: |
+            out/
+            ota/ubuntu_command
           if-no-files-found: warn
