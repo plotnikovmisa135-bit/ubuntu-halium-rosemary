@@ -30,6 +30,32 @@ jobs:
         run: |
           sudo ln -sf /usr/bin/python2 /usr/bin/python
           python --version
+          
+      - name: Add retry for Google toolchain download
+        run: |
+          mkdir -p "$HOME/bin"
+          cat > "$HOME/bin/git" <<'EOF'
+          #!/usr/bin/env bash
+
+          if [[ "$*" == *"android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9"* ]]; then
+            for attempt in 1 2 3 4 5; do
+              echo "Google toolchain download attempt $attempt of 5"
+
+              /usr/bin/git "$@" && exit 0
+              status=$?
+
+              rm -rf aarch64-linux-android-4.9
+              sleep $((attempt * 15))
+            done
+
+            exit "$status"
+          fi
+
+          exec /usr/bin/git "$@"
+          EOF
+
+          chmod +x "$HOME/bin/git"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
 
       - name: Get UBports build tools
         run: |
@@ -37,9 +63,36 @@ jobs:
             https://gitlab.com/ubports/porting/community-ports/halium-generic-adaptation-build-tools.git \
             build
 
+      - name: Add retry for Google toolchain download
+        run: |
+          mkdir -p "$HOME/bin"
+          cat > "$HOME/bin/git" <<'EOF'
+          #!/usr/bin/env bash
+
+          if [[ "$*" == *"android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9"* ]]; then
+            for attempt in 1 2 3 4 5; do
+              echo "Google toolchain download attempt $attempt of 5"
+
+              /usr/bin/git "$@" && exit 0
+              status=$?
+
+              rm -rf aarch64-linux-android-4.9
+              sleep $((attempt * 15))
+            done
+
+            exit "$status"
+          fi
+
+          exec /usr/bin/git "$@"
+          EOF
+
+          chmod +x "$HOME/bin/git"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
       - name: Build Rosemary
         run: |
           ./build/build.sh
+
 
       - name: Upload build output
         if: always()
