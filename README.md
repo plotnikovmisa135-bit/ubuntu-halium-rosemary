@@ -64,6 +64,24 @@
   - [X] MTP access
   - [X] ADB access
 
+## Remote shell (SSH)
+
+Use SSH rather than Telnet; Telnet sends credentials and commands unencrypted.
+Ubuntu Touch's Developer Mode provides an authenticated SSH server:
+
+1. Connect the phone and computer to the same Wi-Fi network.
+2. On the phone, open **Settings → About → Developer Mode**, enable it, and
+   set an SSH password when prompted.
+3. Find the phone's Wi-Fi IP address in its network settings, then connect:
+
+   ```sh
+   ssh phablet@<phone-ip>
+   ```
+
+If the UI is unavailable but USB debugging works, find the Wi-Fi address with
+`adb shell ip -4 addr show wlan0`. SSH is intended for trusted local networks;
+do not expose port 22 to the public internet.
+
 ## Caution
 ### in order to install Ubuntu Touch on device, Android 11 firmware V12.5.16.0.RKLMIXM is required
 
