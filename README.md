@@ -64,6 +64,23 @@
   - [X] MTP access
   - [X] ADB access
 
+## Initrd recovery console over USB
+
+When early boot fails, the initrd may appear on the computer as **Halium
+initrd: Failed to boot** and expose a USB Ethernet adapter. This is separate
+from ADB and is available before Ubuntu Touch has fully started. On the usual
+Halium initrd debug network, connect to its root shell with:
+
+```sh
+telnet 192.168.2.15 23
+```
+
+Let the computer obtain an address automatically on the USB adapter. If it
+does not get one, assign the computer-side adapter an address such as
+`192.168.2.20/24`, then retry. Telnet is unencrypted and may provide a root
+shell, so use it only over the directly connected USB cable; do not bridge or
+expose this connection to another network.
+
 ## Remote shell (SSH)
 
 Use SSH rather than Telnet; Telnet sends credentials and commands unencrypted.
